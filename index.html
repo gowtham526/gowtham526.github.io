@@ -213,11 +213,11 @@
         <p>I'm not claiming production SIEM experience I don't have. I'm showing the underlying instincts — evidence-based conclusions, honest limitations, and a habit of documenting the "why," not just the "what" — that I think matter more at this stage.</p>
       </div>
       <div class="stat-list">
-        <div class="stat-row"><span class="stat-label">Case files published</span><span class="stat-value">04</span></div>
+        <div class="stat-row"><span class="stat-label">Case files published</span><span class="stat-value">05</span></div>
         <div class="stat-row"><span class="stat-label">Detection rules written</span><span class="stat-value">01</span></div>
         <div class="stat-row"><span class="stat-label">Alerts validated (single rule)</span><span class="stat-value">264</span></div>
         <div class="stat-row"><span class="stat-label">Core telemetry covered</span><span class="stat-value">Endpoint + Network</span></div>
-        <div class="stat-row"><span class="stat-label">Currently learning</span><span class="stat-value">Wireshark deep analysis</span></div>
+        <div class="stat-row"><span class="stat-label">Currently learning</span><span class="stat-value">Splunk (SIEM)</span></div>
       </div>
     </div>
   </div>
@@ -231,6 +231,19 @@
         <h2>Investigations, in order.</h2>
         <p class="section-sub">Each one moves further down the stack — from watching endpoint behavior, to reading raw traffic, to shipping a rule that detects it on its own.</p>
       </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">Banking Trojan Infection Analysis</div>
+        <span class="case-status status-analysis">Traffic Analysis</span>
+      </div>
+      <p class="case-desc">Full incident reconstruction of a multi-stage banking trojan infection, from phishing email through a five-hop delivery chain to confirmed C2 check-in — documented as a SOC-style incident report with MITRE ATT&amp;CK mapping and matching Suricata/Snort/Sigma detection rules.</p>
+      <div class="case-meta"><span class="k">chain:</span> phishing → 302 redirect → .rar → .vbe → .zip → .exe → C2 &nbsp; <span class="k">C2:</span> australiano2015.com.br</div>
+      <div class="case-tags">
+        <span class="tag">incident-response</span><span class="tag">wireshark</span><span class="tag">mitre-attack</span><span class="tag">detection-engineering</span>
+      </div>
+      <a class="case-link" href="https://github.com/gowtham526/Banking-Trojan-Incident-Response-Case-Study" target="_blank" rel="noopener">View repository ↗</a>
     </div>
 
     <div class="case">
@@ -320,7 +333,7 @@
           <li>Linux / Kali command line</li>
           <li>Git &amp; GitHub workflows</li>
           <li>Structured, evidence-based reporting</li>
-          <li>Currently building: SIEM exposure (Wazuh)</li>
+          <li>Currently building: SIEM exposure (Splunk)</li>
         </ul>
       </div>
     </div>
