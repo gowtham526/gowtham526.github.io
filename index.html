@@ -213,7 +213,7 @@
         <p>I'm not claiming production SIEM experience I don't have. I'm showing the underlying instincts — evidence-based conclusions, honest limitations, and a habit of documenting the "why," not just the "what" — that I think matter more at this stage.</p>
       </div>
       <div class="stat-list">
-        <div class="stat-row"><span class="stat-label">Case files published</span><span class="stat-value">05</span></div>
+        <div class="stat-row"><span class="stat-label">Case files published</span><span class="stat-value">06</span></div>
         <div class="stat-row"><span class="stat-label">Detection rules written</span><span class="stat-value">01</span></div>
         <div class="stat-row"><span class="stat-label">Alerts validated (single rule)</span><span class="stat-value">264</span></div>
         <div class="stat-row"><span class="stat-label">Core telemetry covered</span><span class="stat-value">Endpoint + Network</span></div>
@@ -231,6 +231,19 @@
         <h2>Investigations, in order.</h2>
         <p class="section-sub">Each one moves further down the stack — from watching endpoint behavior, to reading raw traffic, to shipping a rule that detects it on its own.</p>
       </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">BOTS v1 — Web Site Defacement Investigation</div>
+        <span class="case-status status-analysis">SIEM Investigation</span>
+      </div>
+      <p class="case-desc">Full SOC investigation of Splunk's official Boss of the SOC v1 training dataset — traced an Acunetix scan through a split-infrastructure brute-force attack to a confirmed compromise, uncovering that the successful login came from a different IP than the automated cracking attempts. 17/17 questions solved, fully documented with SPL queries and evidence.</p>
+      <div class="case-meta"><span class="k">chain:</span> Acunetix scan → Joomla brute-force → login → payload drop → defacement &nbsp; <span class="k">score:</span> 10006 / 17/17</div>
+      <div class="case-tags">
+        <span class="tag">splunk</span><span class="tag">spl</span><span class="tag">siem</span><span class="tag">sysmon</span>
+      </div>
+      <a class="case-link" href="https://github.com/gowtham526/BOTS-v1-SOC-Investigation" target="_blank" rel="noopener">View repository ↗</a>
     </div>
 
     <div class="case">
