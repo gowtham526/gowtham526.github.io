@@ -213,7 +213,7 @@
         <p>I'm not claiming production SIEM experience I don't have. I'm showing the underlying instincts — evidence-based conclusions, honest limitations, and a habit of documenting the "why," not just the "what" — that I think matter more at this stage.</p>
       </div>
       <div class="stat-list">
-        <div class="stat-row"><span class="stat-label">Case files published</span><span class="stat-value">06</span></div>
+        <div class="stat-row"><span class="stat-label">Case files published</span><span class="stat-value">07</span></div>
         <div class="stat-row"><span class="stat-label">Detection rules written</span><span class="stat-value">01</span></div>
         <div class="stat-row"><span class="stat-label">Alerts validated (single rule)</span><span class="stat-value">264</span></div>
         <div class="stat-row"><span class="stat-label">Core telemetry covered</span><span class="stat-value">Endpoint + Network</span></div>
@@ -231,6 +231,19 @@
         <h2>Investigations, in order.</h2>
         <p class="section-sub">Each one moves further down the stack — from watching endpoint behavior, to reading raw traffic, to shipping a rule that detects it on its own.</p>
       </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">Phishing Incident Triage — 3 Real Samples</div>
+        <span class="case-status status-analysis">Email Analysis</span>
+      </div>
+      <p class="case-desc">Triage of three real phishing and scam emails the way a SOC analyst would hand it over: header and authentication analysis, defanged link and infrastructure checks, verdicts, IOCs and MITRE ATT&amp;CK mapping, plus Sigma rules and Splunk searches. Includes a scam that passes SPF, DKIM and DMARC, and a phishing link hidden behind a bing.com redirect.</p>
+      <div class="case-meta"><span class="k">samples:</span> bank-brand phishing &middot; redirect-wrapped credential lure &middot; inheritance scam &nbsp; <span class="k">key finding:</span> passing SPF/DKIM/DMARC &ne; safe</div>
+      <div class="case-tags">
+        <span class="tag">phishing-analysis</span><span class="tag">email-headers</span><span class="tag">mitre-attack</span><span class="tag">sigma</span><span class="tag">splunk</span>
+      </div>
+      <a class="case-link" href="https://github.com/gowtham526/Phishing-Incident-Triage-Case-Study" target="_blank" rel="noopener">View repository ↗</a>
     </div>
 
     <div class="case">
