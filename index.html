@@ -3,325 +3,407 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Katreddy Gowtham Kumar Reddy — SOC Analyst Portfolio</title>
-<meta name="description" content="SOC Analyst aspirant — network forensics, malware traffic analysis, and detection engineering.">
+<title>Katreddy Gowtham Kumar Reddy | SOC Analyst Portfolio</title>
+<meta name="description" content="Entry-level SOC analyst portfolio: Splunk log correlation, Sysmon and Windows Security events, phishing triage, network forensics, and Suricata/Sigma detection engineering, each published with evidence and stated limitations.">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="canonical" href="https://gowtham526.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Katreddy Gowtham Kumar Reddy | SOC Analyst Portfolio">
+<meta property="og:description" content="Eight published SOC case studies: log correlation in Splunk, phishing triage, malware traffic analysis, and detection engineering.">
+<meta property="og:url" content="https://gowtham526.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D4ED8'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V9l8-3z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12.5 16l2.5 2.5 4.5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className += ' js';</script>
 <style>
   :root{
-    --bg: #F7F7F5;
-    --bg-panel: #FFFFFF;
-    --ink: #14181C;
-    --ink-soft: #4B5359;
-    --ink-faint: #8A9198;
-    --line: #E3E5E3;
-    --accent: #C4501F;      /* signal amber-rust — alert/severity tone, not the AI-default terracotta */
-    --accent-soft: #FCEEE5;
-    --ok: #1F7A4D;
-    --mono: 'JetBrains Mono', monospace;
-    --serif: 'Fraunces', serif;
-    --sans: 'Inter', sans-serif;
+    --bg: #F5F7FA;
+    --panel: #FFFFFF;
+    --ink: #0F172A;
+    --ink-soft: #475569;
+    --ink-faint: #5A6778;
+    --line: #E2E8F0;
+    --accent: #1D4ED8;
+    --accent-soft: #EAF0FF;
+    --ok: #15803D;
+    --ok-soft: #E6F4EA;
+    --warn: #B45309;
+    --warn-soft: #FDF1E1;
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.04);
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg: #0B1220;
+      --panel: #111A2C;
+      --ink: #E6EDF7;
+      --ink-soft: #A8B3C5;
+      --ink-faint: #8C99AD;
+      --line: #1F2B42;
+      --accent: #7AB0FF;
+      --accent-soft: #14233F;
+      --ok: #4ADE80;
+      --ok-soft: #10261B;
+      --warn: #FBBF6B;
+      --warn-soft: #2A1E0E;
+      --shadow: none;
+    }
   }
 
-  *{ box-sizing: border-box; margin:0; padding:0; }
-  html{ scroll-behavior: smooth; }
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html{ scroll-behavior: smooth; scroll-padding-top: 76px; }
   body{
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.5;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
   a{ color: inherit; text-decoration: none; }
   ::selection{ background: var(--accent-soft); color: var(--accent); }
-
-  .wrap{ max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .skip{ position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px; z-index: 100; font-size: 14px; }
+  .skip:focus{ left: 8px; }
 
   /* ---------- nav ---------- */
   nav{
-    position: sticky; top:0; z-index: 50;
-    background: rgba(247,247,245,0.88);
-    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
-  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
-  .brand{ font-family: var(--mono); font-size: 13px; font-weight:600; letter-spacing: 0.02em; display:flex; align-items:center; gap:8px;}
-  .brand .dot{ width:8px; height:8px; border-radius:50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(31,122,77,0.15); }
-  .navlinks{ display:flex; gap: 28px; font-size: 13px; color: var(--ink-soft); }
-  .navlinks a:hover{ color: var(--ink); }
-  @media (max-width: 640px){ .navlinks{ display:none; } }
+  nav .wrap{ display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand{ display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -.005em; }
+  .brand-mark{ width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-family: var(--mono); font-size: 11px; font-weight: 600; }
+  .navlinks{ display: flex; gap: 22px; font-size: 14px; color: var(--ink-soft); }
+  .navlinks a{ padding: 6px 0; border-bottom: 2px solid transparent; }
+  .navlinks a:hover{ color: var(--ink); border-color: var(--accent); }
+  @media (max-width: 560px){
+    .brand-name{ display: none; }
+    .navlinks{ gap: 18px; font-size: 13.5px; }
+  }
 
   /* ---------- hero ---------- */
-  header.hero{ padding: 96px 0 72px; border-bottom: 1px solid var(--line); }
-  .eyebrow{
-    font-family: var(--mono); font-size: 12px; color: var(--accent);
-    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px;
-    display:flex; align-items:center; gap: 10px;
+  .hero{ padding: 72px 0 64px; border-bottom: 1px solid var(--line); }
+  .hero-grid{ display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+  .status-pill{
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: var(--ok);
+    background: var(--ok-soft); padding: 5px 12px 5px 10px; border-radius: 999px; margin-bottom: 22px;
   }
-  .eyebrow::before{ content:"["; color: var(--ink-faint); }
-  .eyebrow::after{ content:"]"; color: var(--ink-faint); }
-  h1{
-    font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 6vw, 68px);
-    line-height: 1.02; letter-spacing: -0.01em; max-width: 15ch;
-  }
-  h1 em{ font-style: italic; color: var(--accent); font-weight: 500; }
-  .lede{ margin-top: 26px; font-size: 18px; color: var(--ink-soft); max-width: 56ch; line-height: 1.6; }
-  .hero-actions{ display:flex; gap:14px; margin-top: 36px; flex-wrap: wrap; }
+  .status-pill::before{ content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  h1{ font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -.025em; font-weight: 700; }
+  .role{ margin-top: 10px; font-size: clamp(17px, 2.2vw, 21px); font-weight: 500; color: var(--accent); }
+  .lede{ margin-top: 20px; font-size: 17px; color: var(--ink-soft); max-width: 58ch; line-height: 1.65; }
+  .hero-actions{ display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
   .btn{
-    font-family: var(--mono); font-size: 13px; padding: 12px 20px; border-radius: 3px;
-    border: 1px solid var(--ink); transition: all .15s ease;
+    font-size: 14.5px; font-weight: 500; padding: 11px 20px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
   }
-  .btn-primary{ background: var(--ink); color: var(--bg); }
-  .btn-primary:hover{ background: var(--accent); border-color: var(--accent); }
-  .btn-ghost{ border-color: var(--line); color: var(--ink-soft); }
-  .btn-ghost:hover{ border-color: var(--ink); color: var(--ink); }
+  .btn:hover{ border-color: var(--ink-soft); }
+  .btn-primary{ background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover{ background: color-mix(in srgb, var(--accent) 86%, #000); border-color: transparent; }
+  @media (prefers-color-scheme: dark){ .btn-primary{ color: #0B1220; } }
 
-  /* signature element: live alert ticker, styled exactly like fast.log output */
-  .ticker{
-    margin-top: 56px; background: #10151A; border-radius: 6px; overflow:hidden;
-    border: 1px solid #232B32;
+  .glance{ background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px 22px; }
+  .glance-title{ font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); padding: 16px 0 6px; }
+  .glance-row{ display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .glance-row:first-of-type{ border-top: none; }
+  .glance-row dt{ color: var(--ink-soft); }
+  .glance-row dd{ font-family: var(--mono); font-size: 13px; font-weight: 500; text-align: right; }
+  @media (max-width: 860px){
+    .hero{ padding: 48px 0 44px; }
+    .hero-grid{ grid-template-columns: 1fr; gap: 36px; }
   }
-  .ticker-head{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 10px 16px; border-bottom: 1px solid #232B32;
-    font-family: var(--mono); font-size: 11px; color: #6B7680;
+
+  /* ---------- sections ---------- */
+  section{ padding: 76px 0; border-bottom: 1px solid var(--line); }
+  .section-head{ margin-bottom: 36px; }
+  .section-label{ font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h2{ font-size: clamp(25px, 3.2vw, 32px); letter-spacing: -.02em; font-weight: 700; line-height: 1.2; }
+  .section-sub{ margin-top: 10px; font-size: 16px; color: var(--ink-soft); max-width: 62ch; }
+  @media (max-width: 640px){ section{ padding: 56px 0; } }
+
+  /* ---------- about ---------- */
+  .about-grid{ display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: start; }
+  .about-body p{ color: var(--ink-soft); line-height: 1.75; margin-bottom: 16px; }
+  .about-body p:last-child{ margin-bottom: 0; }
+  .principles{ list-style: none; border-top: 1px solid var(--line); }
+  .principles li{ padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .principles strong{ display: block; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .principles span{ font-size: 14px; color: var(--ink-soft); }
+  @media (max-width: 780px){ .about-grid{ grid-template-columns: 1fr; gap: 36px; } }
+
+  /* ---------- projects ---------- */
+  .filter{ display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .js .filter{ display: flex; }
+  .filter button{
+    font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink-soft);
+    transition: all .15s ease;
   }
-  .ticker-head .lights{ display:flex; gap:6px; }
-  .ticker-head .lights span{ width:9px; height:9px; border-radius:50%; background:#2A333B; }
-  .ticker-body{ padding: 16px 18px 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.9; }
-  .ticker-line{ white-space: pre; color: #7C8892; opacity: 0; animation: appear .4s ease forwards; }
-  .ticker-line .ts{ color: #566068; }
-  .ticker-line .tag{ color: var(--accent); font-weight:600; }
-  .ticker-line .msg{ color: #C8CFD5; }
-  @keyframes appear{ to{ opacity:1; } }
-  @media (prefers-reduced-motion: reduce){ .ticker-line{ opacity:1; animation:none; } }
+  .filter button:hover{ border-color: var(--ink-soft); color: var(--ink); }
+  .filter button[aria-pressed="true"]{ background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .filter .n{ font-family: var(--mono); font-size: 11.5px; opacity: .7; margin-left: 4px; }
 
-  /* ---------- section shell ---------- */
-  section{ padding: 88px 0; border-bottom: 1px solid var(--line); }
-  .section-head{ display:flex; align-items: baseline; justify-content: space-between; margin-bottom: 44px; gap: 24px; flex-wrap: wrap; }
-  .section-num{ font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }
-  h2{ font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.01em; }
-  .section-sub{ font-size: 15px; color: var(--ink-soft); max-width: 46ch; margin-top: 10px; }
-
-  /* ---------- about / stats ---------- */
-  .about-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: start; }
-  .about-body p{ color: var(--ink-soft); font-size: 16px; line-height: 1.75; margin-bottom: 16px; }
-  .about-body p:last-child{ margin-bottom:0; }
-  .stat-list{ display:flex; flex-direction:column; gap: 0; border-top: 1px solid var(--line); }
-  .stat-row{ display:flex; justify-content:space-between; align-items:baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .stat-label{ font-size: 13px; color: var(--ink-soft); }
-  .stat-value{ font-family: var(--mono); font-size: 15px; font-weight:600; }
-  @media (max-width: 780px){ .about-grid{ grid-template-columns: 1fr; } }
-
-  /* ---------- case files (projects) ---------- */
+  .cases{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .case{
-    background: var(--bg-panel); border: 1px solid var(--line); border-radius: 8px;
-    padding: 28px 28px 26px; margin-bottom: 18px; transition: border-color .15s ease, transform .15s ease;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 24px; display: flex; flex-direction: column; box-shadow: var(--shadow);
+    transition: border-color .15s ease;
   }
-  .case:hover{ border-color: #C9CDC9; }
-  .case-top{ display:flex; justify-content:space-between; align-items:flex-start; gap: 16px; margin-bottom: 14px; }
-  .case-title{ font-family: var(--serif); font-size: 21px; font-weight: 500; }
-  .case-status{
-    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em;
-    padding: 4px 9px; border-radius: 20px; white-space: nowrap; margin-top: 3px;
+  .case[hidden]{ display: none; }
+  .case:hover{ border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .case.featured{ grid-column: 1 / -1; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); padding: 28px; }
+  .case-top{ display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+  .case-title{ font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+  .featured .case-title{ font-size: 21px; }
+  .badges{ display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; }
+  .badge{ font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .b-siem{ background: var(--accent-soft); color: var(--accent); }
+  .b-analysis{ background: var(--ok-soft); color: var(--ok); }
+  .b-detect{ background: var(--warn-soft); color: var(--warn); }
+  .b-new{ background: var(--ink); color: var(--bg); }
+  .case-desc{ color: var(--ink-soft); font-size: 14.5px; line-height: 1.65; margin-bottom: 16px; }
+  .featured .case-desc{ font-size: 15.5px; max-width: 80ch; }
+  .facts{ border-top: 1px solid var(--line); margin-bottom: 16px; }
+  .facts div{ display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .facts dt{ font-weight: 600; color: var(--ink-faint); }
+  .facts dd{ font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; overflow-wrap: anywhere; }
+  .chips{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .chip{ font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); background: var(--bg); border: 1px solid var(--line); padding: 3px 9px; border-radius: 6px; }
+  .case-link{ margin-top: auto; align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--accent); display: inline-flex; gap: 6px; align-items: center; }
+  .case-link:hover{ text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px){
+    .cases{ grid-template-columns: 1fr; }
+    .case, .case.featured{ padding: 20px; }
+    .case-top{ flex-direction: column; gap: 10px; }
+    .badges{ justify-content: flex-start; }
+    .facts div{ grid-template-columns: 1fr; gap: 2px; }
   }
-  .status-detect{ background: var(--accent-soft); color: var(--accent); }
-  .status-analysis{ background: #EAF4EE; color: var(--ok); }
-  .case-desc{ color: var(--ink-soft); font-size: 14.5px; line-height: 1.65; margin-bottom: 18px; max-width: 62ch; }
-  .case-meta{
-    font-family: var(--mono); font-size: 12px; color: var(--ink-faint);
-    background: #FAFAF8; border: 1px solid var(--line); border-radius: 5px;
-    padding: 10px 14px; margin-bottom: 16px;
-  }
-  .case-meta .k{ color: var(--accent); }
-  .case-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 18px; }
-  .tag{ font-family: var(--mono); font-size: 11px; color: var(--ink-soft); background: #F0F1EF; border: 1px solid var(--line); padding: 4px 10px; border-radius: 4px; }
-  .case-link{ font-family: var(--mono); font-size: 13px; display:inline-flex; align-items:center; gap:6px; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
-  .case-link:hover{ color: var(--accent); border-color: var(--accent); }
 
   /* ---------- skills ---------- */
-  .skills-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .skill-col h3{ font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin-bottom: 16px; }
-  .skill-col ul{ list-style:none; }
-  .skill-col li{ font-size: 14.5px; color: var(--ink-soft); padding: 9px 0; border-bottom: 1px solid var(--line); }
-  @media (max-width: 780px){ .skills-grid{ grid-template-columns: 1fr; } }
+  .skills-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .skill-col h3{ font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--accent); margin-bottom: 12px; }
+  .skill-col ul{ list-style: none; }
+  .skill-col li{ font-size: 14.5px; color: var(--ink-soft); padding: 9px 0; border-top: 1px solid var(--line); }
+  .next{ margin-top: 36px; padding: 16px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; color: var(--ink-soft); }
+  .next strong{ color: var(--ink); font-weight: 600; margin-right: 6px; }
+  @media (max-width: 960px){ .skills-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px){ .skills-grid{ grid-template-columns: 1fr; gap: 24px; } }
 
   /* ---------- contact ---------- */
-  footer.contact{ padding: 88px 0 64px; border-bottom: none; }
-  .contact-grid{ display:flex; justify-content: space-between; align-items:flex-end; gap: 40px; flex-wrap: wrap; }
-  .contact h2{ max-width: 12ch; }
-  .contact-links{ display:flex; flex-direction:column; gap: 10px; }
-  .contact-links a{ font-family: var(--mono); font-size: 14px; color: var(--ink-soft); display:flex; align-items:center; gap:10px; }
+  footer{ padding: 76px 0 48px; }
+  .contact-grid{ display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; flex-wrap: wrap; }
+  .contact-grid h2{ max-width: 16ch; }
+  .contact-links{ display: flex; flex-direction: column; gap: 10px; }
+  .contact-links a{ font-family: var(--mono); font-size: 14px; color: var(--ink-soft); display: flex; gap: 10px; align-items: center; }
+  .contact-links a::before{ content: "\2192"; color: var(--ink-faint); }
   .contact-links a:hover{ color: var(--accent); }
-  .contact-links a::before{ content:"→"; color: var(--ink-faint); }
-  .foot-note{ margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .foot-note{ margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
 
-  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } *{ transition: none !important; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
 
-<nav>
+<nav aria-label="Primary">
   <div class="wrap">
-    <div class="brand"><span class="dot"></span>GKR // SOC</div>
+    <a class="brand" href="#top" aria-label="Katreddy Gowtham Kumar Reddy, home">
+      <span class="brand-mark">GKR</span><span class="brand-name">Gowtham Kumar Reddy</span>
+    </a>
     <div class="navlinks">
       <a href="#about">About</a>
-      <a href="#cases">Case Files</a>
+      <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">status: actively investigating</div>
-    <h1>I read the traffic<br>everyone else <em>scrolls past.</em></h1>
-    <p class="lede">Katreddy Gowtham Kumar Reddy — SOC Analyst aspirant. I trace malware from raw packet to confirmed IOC, then turn what I find into detection rules that catch it automatically next time.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#cases">View case files</a>
-      <a class="btn btn-ghost" href="https://github.com/gowtham526" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-head">
-        <span>fast.log — live</span>
-        <div class="lights"><span></span><span></span><span></span></div>
-      </div>
-      <div class="ticker-body">
-        <div class="ticker-line" style="animation-delay:.1s">[<span class="ts">08:51:47</span>] <span class="tag">ANALYZED</span> <span class="msg">NetSupport RAT — C2 beacon isolated, IOC: 45.131.214.85</span></div>
-        <div class="ticker-line" style="animation-delay:.35s">[<span class="ts">08:52:03</span>] <span class="tag">DETECTED</span> <span class="msg">Custom Suricata rule sid:1000002 — 264 alerts confirmed</span></div>
-        <div class="ticker-line" style="animation-delay:.6s">[<span class="ts">08:52:19</span>] <span class="tag">DOCUMENTED</span> <span class="msg">Findings pushed to GitHub — open for review</span></div>
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="status-pill">Open to entry-level SOC roles</div>
+      <h1>Katreddy Gowtham Kumar Reddy</h1>
+      <p class="role">Entry-level SOC Analyst &middot; Detection &amp; Incident Analysis</p>
+      <p class="lede">I investigate incidents end to end, from raw packets, email headers and Windows logs to confirmed indicators, then turn each finding into a detection rule or correlation search. Every case study is published with its evidence and its limitations.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View case studies</a>
+        <a class="btn" href="https://github.com/gowtham526" target="_blank" rel="noopener">GitHub &#8599;</a>
+        <a class="btn" href="mailto:katreddygowtham321@gmail.com">Email</a>
       </div>
     </div>
+    <aside class="glance" aria-label="At a glance">
+      <div class="glance-title">At a glance</div>
+      <dl>
+        <div class="glance-row"><dt>Case studies published</dt><dd>8</dd></div>
+        <div class="glance-row"><dt>Telemetry covered</dt><dd>Network &middot; Endpoint &middot; Email &middot; Auth logs</dd></div>
+        <div class="glance-row"><dt>SIEM</dt><dd>Splunk (SPL)</dd></div>
+        <div class="glance-row"><dt>Detection content</dt><dd>Suricata &middot; Sigma &middot; Sysmon</dd></div>
+        <div class="glance-row"><dt>Validated alerts (one rule)</dt><dd>264</dd></div>
+      </dl>
+    </aside>
   </div>
 </header>
 
+<main>
 <section id="about">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <div class="section-num">01 — About</div>
-        <h2>Still early. Already methodical.</h2>
-      </div>
+      <div class="section-label">About</div>
+      <h2>Early in my career, methodical in my work.</h2>
     </div>
     <div class="about-grid">
       <div class="about-body">
-        <p>I'm building toward a SOC Analyst role by working the way one actually does: take a real, publicly documented malware sample, investigate it from raw packets up, extract the indicators of compromise, and validate every finding against threat intelligence before writing it down.</p>
-        <p>What I don't do is stop at "I found something suspicious." Each investigation ends with a decision — is this a true positive, what does it mean, and how would I stop it from happening again. That last part is what pushed me into detection engineering: writing Suricata rules that turn a one-time finding into an automated, repeatable alert.</p>
-        <p>I'm not claiming production SIEM experience I don't have. I'm showing the underlying instincts — evidence-based conclusions, honest limitations, and a habit of documenting the "why," not just the "what" — that I think matter more at this stage.</p>
+        <p>I'm building toward a SOC Analyst role by working the way one does: take a publicly documented sample or build a controlled lab, investigate it from the raw evidence, extract the indicators, and check every finding against threat intelligence before writing it down.</p>
+        <p>I don't stop at "something looks suspicious." Each investigation ends with a decision: is this a true positive, what does it mean, and how would I catch it automatically next time. That is what moved me into detection engineering, from Suricata and Sigma rules to a Splunk search that links Windows logon events to endpoint activity.</p>
+        <p>I'm not claiming production SIEM experience I don't have. All of this is lab and public-dataset work, and each repository says plainly what was tested, what wasn't, and where the limits are.</p>
       </div>
-      <div class="stat-list">
-        <div class="stat-row"><span class="stat-label">Case files published</span><span class="stat-value">07</span></div>
-        <div class="stat-row"><span class="stat-label">Detection rules written</span><span class="stat-value">01</span></div>
-        <div class="stat-row"><span class="stat-label">Alerts validated (single rule)</span><span class="stat-value">264</span></div>
-        <div class="stat-row"><span class="stat-label">Core telemetry covered</span><span class="stat-value">Endpoint + Network</span></div>
-        <div class="stat-row"><span class="stat-label">Currently learning</span><span class="stat-value">Splunk (SIEM)</span></div>
-      </div>
+      <ul class="principles">
+        <li><strong>Evidence first</strong><span>Conclusions come from logs, packets and headers, not assumptions.</span></li>
+        <li><strong>Honest limitations</strong><span>Every write-up states what is untested or not deployed.</span></li>
+        <li><strong>Findings become detections</strong><span>One-off analysis is turned into rules and searches.</span></li>
+        <li><strong>Documented for handover</strong><span>Timeline, IOCs and MITRE mapping, written so another analyst can pick it up.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="cases">
+<section id="projects">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <div class="section-num">02 — Case Files</div>
-        <h2>Investigations, in order.</h2>
-        <p class="section-sub">Each one moves further down the stack — from watching endpoint behavior, to reading raw traffic, to shipping a rule that detects it on its own.</p>
-      </div>
+      <div class="section-label">Projects</div>
+      <h2>Case studies</h2>
+      <p class="section-sub">Eight published investigations and labs across logs, email, network traffic and detection engineering. Each repository includes the evidence, commands and stated limitations.</p>
     </div>
 
-    <div class="case">
-      <div class="case-top">
-        <div class="case-title">Phishing Incident Triage — 3 Real Samples</div>
-        <span class="case-status status-analysis">Email Analysis</span>
-      </div>
-      <p class="case-desc">Triage of three real phishing and scam emails the way a SOC analyst would hand it over: header and authentication analysis, defanged link and infrastructure checks, verdicts, IOCs and MITRE ATT&amp;CK mapping, plus Sigma rules and Splunk searches. Includes a scam that passes SPF, DKIM and DMARC, and a phishing link hidden behind a bing.com redirect.</p>
-      <div class="case-meta"><span class="k">samples:</span> bank-brand phishing &middot; redirect-wrapped credential lure &middot; inheritance scam &nbsp; <span class="k">key finding:</span> passing SPF/DKIM/DMARC &ne; safe</div>
-      <div class="case-tags">
-        <span class="tag">phishing-analysis</span><span class="tag">email-headers</span><span class="tag">mitre-attack</span><span class="tag">sigma</span><span class="tag">splunk</span>
-      </div>
-      <a class="case-link" href="https://github.com/gowtham526/Phishing-Incident-Triage-Case-Study" target="_blank" rel="noopener">View repository ↗</a>
+    <div class="filter" role="group" aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="siem" aria-pressed="false">SIEM &amp; logs</button>
+      <button type="button" data-filter="email" aria-pressed="false">Email</button>
+      <button type="button" data-filter="network" aria-pressed="false">Network</button>
+      <button type="button" data-filter="detection" aria-pressed="false">Detection engineering</button>
     </div>
 
-    <div class="case">
-      <div class="case-top">
-        <div class="case-title">BOTS v1 — Web Site Defacement Investigation</div>
-        <span class="case-status status-analysis">SIEM Investigation</span>
-      </div>
-      <p class="case-desc">Full SOC investigation of Splunk's official Boss of the SOC v1 training dataset — traced an Acunetix scan through a split-infrastructure brute-force attack to a confirmed compromise, uncovering that the successful login came from a different IP than the automated cracking attempts. 17/17 questions solved, fully documented with SPL queries and evidence.</p>
-      <div class="case-meta"><span class="k">chain:</span> Acunetix scan → Joomla brute-force → login → payload drop → defacement &nbsp; <span class="k">score:</span> 10006 / 17/17</div>
-      <div class="case-tags">
-        <span class="tag">splunk</span><span class="tag">spl</span><span class="tag">siem</span><span class="tag">sysmon</span>
-      </div>
-      <a class="case-link" href="https://github.com/gowtham526/BOTS-v1-SOC-Investigation" target="_blank" rel="noopener">View repository ↗</a>
-    </div>
+    <div class="cases">
 
-    <div class="case">
-      <div class="case-top">
-        <div class="case-title">Banking Trojan Infection Analysis</div>
-        <span class="case-status status-analysis">Traffic Analysis</span>
-      </div>
-      <p class="case-desc">Full incident reconstruction of a multi-stage banking trojan infection, from phishing email through a five-hop delivery chain to confirmed C2 check-in — documented as a SOC-style incident report with MITRE ATT&amp;CK mapping and matching Suricata/Snort/Sigma detection rules.</p>
-      <div class="case-meta"><span class="k">chain:</span> phishing → 302 redirect → .rar → .vbe → .zip → .exe → C2 &nbsp; <span class="k">C2:</span> australiano2015.com.br</div>
-      <div class="case-tags">
-        <span class="tag">incident-response</span><span class="tag">wireshark</span><span class="tag">mitre-attack</span><span class="tag">detection-engineering</span>
-      </div>
-      <a class="case-link" href="https://github.com/gowtham526/Banking-Trojan-Incident-Response-Case-Study" target="_blank" rel="noopener">View repository ↗</a>
-    </div>
+      <article class="case featured" data-cat="siem">
+        <div class="case-top">
+          <h3 class="case-title">Multi-Source Log Correlation: Security + Sysmon in Splunk</h3>
+          <div class="badges"><span class="badge b-new">Latest</span><span class="badge b-siem">SIEM &amp; logs</span></div>
+        </div>
+        <p class="case-desc">Extended my Sysmon-to-Splunk lab with Windows Security events (4624, 4625, 4720) and simulated a brute-force-then-execution attack in a Windows 11 VM. One Splunk search links failed logons, a successful logon and suspicious PowerShell with persistence for the same user, in order, within 15 minutes. Also documents the pipeline failures I debugged, including a 5.5-hour timestamp error and exports that silently stopped on battery.</p>
+        <dl class="facts">
+          <div><dt>Chain</dt><dd>5&times; failed logon &rarr; successful logon &rarr; Office-spawned hidden PowerShell &rarr; Run-key persistence &rarr; .tk DNS lookup</dd></div>
+          <div><dt>Result</dt><dd>1 user correlated across both sources, 1.3 min from last failure to first activity</dd></div>
+          <div><dt>Limits</dt><dd>Lab simulation. Saved as a Splunk Report because Splunk Free has no alerting; the Sigma version is untested.</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">splunk</span><span class="chip">spl</span><span class="chip">sysmon</span><span class="chip">windows-security-events</span><span class="chip">correlation</span><span class="chip">mitre-attack</span><span class="chip">sigma</span></div>
+        <a class="case-link" href="https://github.com/gowtham526/Multi-Source-Log-Correlation-SOC-Lab" target="_blank" rel="noopener">View repository &#8599;</a>
+      </article>
 
-    <div class="case">
-      <div class="case-top">
-        <div class="case-title">NetSupport RAT — Suricata C2 Detection</div>
-        <span class="case-status status-detect">Detection Engineering</span>
-      </div>
-      <p class="case-desc">Took a confirmed C2 beacon pattern from prior traffic analysis and encoded it into a working Suricata rule — tested offline against the source PCAP and validated with real alert output, not a simulated result.</p>
-      <div class="case-meta"><span class="k">alert:</span> http POST → 45.131.214.85/fakeurl.htm &nbsp; <span class="k">result:</span> 264 matches / ~60s beacon interval</div>
-      <div class="case-tags">
-        <span class="tag">suricata</span><span class="tag">ids</span><span class="tag">detection-engineering</span><span class="tag">blue-team</span>
-      </div>
-      <a class="case-link" href="https://github.com/gowtham526/NetSupport-RAT-Suricata-Detection" target="_blank" rel="noopener">View repository ↗</a>
-    </div>
+      <article class="case" data-cat="email">
+        <div class="case-top">
+          <h3 class="case-title">Phishing Incident Triage: 3 Real Samples</h3>
+          <div class="badges"><span class="badge b-analysis">Email analysis</span></div>
+        </div>
+        <p class="case-desc">Triage of three real phishing and scam emails the way a SOC analyst would hand it over: header and authentication analysis, defanged link and infrastructure checks, verdicts, IOCs and MITRE ATT&amp;CK mapping, plus Sigma rules and Splunk searches.</p>
+        <dl class="facts">
+          <div><dt>Samples</dt><dd>bank-brand phishing &middot; redirect-wrapped credential lure &middot; inheritance scam</dd></div>
+          <div><dt>Finding</dt><dd>A scam can pass SPF, DKIM and DMARC; passing is not proof of safe</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">phishing-analysis</span><span class="chip">email-headers</span><span class="chip">mitre-attack</span><span class="chip">sigma</span><span class="chip">splunk</span></div>
+        <a class="case-link" href="https://github.com/gowtham526/Phishing-Incident-Triage-Case-Study" target="_blank" rel="noopener">View repository &#8599;</a>
+      </article>
 
-    <div class="case">
-      <div class="case-top">
-        <div class="case-title">Endpoint Detection &amp; Response Lab</div>
-        <span class="case-status status-detect">Detection Engineering</span>
-      </div>
-      <p class="case-desc">Built a custom Sysmon configuration to catch a simulated six-stage attack chain — initial access through C2, LSASS credential access, ransomware-style file drops, and registry-based persistence.</p>
-      <div class="case-meta"><span class="k">telemetry:</span> Sysmon &nbsp; <span class="k">stages covered:</span> 6, mapped to attacker lifecycle</div>
-      <div class="case-tags">
-        <span class="tag">sysmon</span><span class="tag">edr</span><span class="tag">windows-security</span><span class="tag">threat-hunting</span>
-      </div>
-      <a class="case-link" href="https://github.com/gowtham526/Endpoint-Detection-and-Response-Lab" target="_blank" rel="noopener">View repository ↗</a>
-    </div>
+      <article class="case" data-cat="siem">
+        <div class="case-top">
+          <h3 class="case-title">BOTS v1: Web Site Defacement Investigation</h3>
+          <div class="badges"><span class="badge b-siem">SIEM investigation</span></div>
+        </div>
+        <p class="case-desc">Full investigation of Splunk's Boss of the SOC v1 dataset. Traced an Acunetix scan through a split-infrastructure brute-force attack to a confirmed compromise, and found that the successful login came from a different IP than the automated cracking attempts. Documented with SPL queries and evidence.</p>
+        <dl class="facts">
+          <div><dt>Chain</dt><dd>Acunetix scan &rarr; Joomla brute-force &rarr; login &rarr; payload drop &rarr; defacement</dd></div>
+          <div><dt>Result</dt><dd>17 of 17 questions solved (score 10006)</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">splunk</span><span class="chip">spl</span><span class="chip">siem</span><span class="chip">sysmon</span></div>
+        <a class="case-link" href="https://github.com/gowtham526/BOTS-v1-SOC-Investigation" target="_blank" rel="noopener">View repository &#8599;</a>
+      </article>
 
-    <div class="case">
-      <div class="case-top">
-        <div class="case-title">Malware PCAP Analysis — Easy As 123</div>
-        <span class="case-status status-analysis">Traffic Analysis</span>
-      </div>
-      <p class="case-desc">Identified a NetSupport Manager RAT infection from a public traffic capture — full IOC extraction, cross-validated against VirusTotal and ANY.RUN, with explicit limitations noted rather than overstated.</p>
-      <div class="case-meta"><span class="k">confirmed:</span> C2 IP, malicious domain, user-agent, HTTP URI</div>
-      <div class="case-tags">
-        <span class="tag">pcap-analysis</span><span class="tag">wireshark</span><span class="tag">ioc</span><span class="tag">threat-intelligence</span>
-      </div>
-      <a class="case-link" href="https://github.com/gowtham526/Malware-PCAP-Analysis-Easy-As-123" target="_blank" rel="noopener">View repository ↗</a>
-    </div>
+      <article class="case" data-cat="network">
+        <div class="case-top">
+          <h3 class="case-title">Banking Trojan Infection Analysis</h3>
+          <div class="badges"><span class="badge b-analysis">Traffic analysis</span></div>
+        </div>
+        <p class="case-desc">Incident reconstruction of a multi-stage banking trojan infection, from phishing email through a five-hop delivery chain to a confirmed C2 check-in. Written as a SOC-style incident report with MITRE ATT&amp;CK mapping and matching Suricata, Snort and Sigma rules.</p>
+        <dl class="facts">
+          <div><dt>Chain</dt><dd>phishing &rarr; 302 redirect &rarr; .rar &rarr; .vbe &rarr; .zip &rarr; .exe &rarr; C2</dd></div>
+          <div><dt>C2</dt><dd>australiano2015[.]com[.]br</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">incident-response</span><span class="chip">wireshark</span><span class="chip">mitre-attack</span><span class="chip">detection-engineering</span></div>
+        <a class="case-link" href="https://github.com/gowtham526/Banking-Trojan-Incident-Response-Case-Study" target="_blank" rel="noopener">View repository &#8599;</a>
+      </article>
 
-    <div class="case">
-      <div class="case-top">
-        <div class="case-title">Malware PCAP Analysis — 01</div>
-        <span class="case-status status-analysis">Traffic Analysis</span>
-      </div>
-      <p class="case-desc">First traffic investigation — RedLine-adjacent malware sample, IOCs pulled via command-line filtering and verified through VirusTotal and AbuseIPDB, closing with a self-directed list of skill gaps to address next.</p>
-      <div class="case-meta"><span class="k">tools:</span> tcpdump, Wireshark, VirusTotal, AbuseIPDB</div>
-      <div class="case-tags">
-        <span class="tag">pcap-analysis</span><span class="tag">tcpdump</span><span class="tag">network-forensics</span>
-      </div>
-      <a class="case-link" href="https://github.com/gowtham526/Malware-PCAP-Analysis-1" target="_blank" rel="noopener">View repository ↗</a>
+      <article class="case" data-cat="detection">
+        <div class="case-top">
+          <h3 class="case-title">NetSupport RAT: Suricata C2 Detection</h3>
+          <div class="badges"><span class="badge b-detect">Detection engineering</span></div>
+        </div>
+        <p class="case-desc">Took a confirmed C2 beacon pattern from earlier traffic analysis and encoded it as a working Suricata rule, tested offline against the source PCAP and validated with real alert output.</p>
+        <dl class="facts">
+          <div><dt>Alert</dt><dd>HTTP POST to 45[.]131[.]214[.]85/fakeurl.htm</dd></div>
+          <div><dt>Result</dt><dd>264 matches, roughly 60 s beacon interval</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">suricata</span><span class="chip">ids</span><span class="chip">detection-engineering</span><span class="chip">blue-team</span></div>
+        <a class="case-link" href="https://github.com/gowtham526/NetSupport-RAT-Suricata-Detection" target="_blank" rel="noopener">View repository &#8599;</a>
+      </article>
+
+      <article class="case" data-cat="detection">
+        <div class="case-top">
+          <h3 class="case-title">Endpoint Detection &amp; Response Lab</h3>
+          <div class="badges"><span class="badge b-detect">Detection engineering</span></div>
+        </div>
+        <p class="case-desc">Built a custom Sysmon configuration to catch a simulated six-stage attack chain: initial access through C2, LSASS credential access, ransomware-style file drops, and registry-based persistence.</p>
+        <dl class="facts">
+          <div><dt>Telemetry</dt><dd>Sysmon</dd></div>
+          <div><dt>Coverage</dt><dd>6 stages, mapped to the attacker lifecycle</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">sysmon</span><span class="chip">edr</span><span class="chip">windows-security</span><span class="chip">threat-hunting</span></div>
+        <a class="case-link" href="https://github.com/gowtham526/Endpoint-Detection-and-Response-Lab" target="_blank" rel="noopener">View repository &#8599;</a>
+      </article>
+
+      <article class="case" data-cat="network">
+        <div class="case-top">
+          <h3 class="case-title">Malware PCAP Analysis: Easy As 123</h3>
+          <div class="badges"><span class="badge b-analysis">Traffic analysis</span></div>
+        </div>
+        <p class="case-desc">Identified a NetSupport Manager RAT infection from a public traffic capture. Full IOC extraction, cross-validated against VirusTotal and ANY.RUN, with limitations stated instead of overstated.</p>
+        <dl class="facts">
+          <div><dt>Confirmed</dt><dd>C2 IP, malicious domain, user-agent, HTTP URI</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">pcap-analysis</span><span class="chip">wireshark</span><span class="chip">ioc</span><span class="chip">threat-intelligence</span></div>
+        <a class="case-link" href="https://github.com/gowtham526/Malware-PCAP-Analysis-Easy-As-123" target="_blank" rel="noopener">View repository &#8599;</a>
+      </article>
+
+      <article class="case" data-cat="network">
+        <div class="case-top">
+          <h3 class="case-title">Malware PCAP Analysis: 01</h3>
+          <div class="badges"><span class="badge b-analysis">Traffic analysis</span></div>
+        </div>
+        <p class="case-desc">First traffic investigation: a RedLine-adjacent malware sample, with IOCs pulled through command-line filtering and verified in VirusTotal and AbuseIPDB. Closes with a self-directed list of skill gaps to address next.</p>
+        <dl class="facts">
+          <div><dt>Tools</dt><dd>tcpdump, Wireshark, VirusTotal, AbuseIPDB</dd></div>
+        </dl>
+        <div class="chips"><span class="chip">pcap-analysis</span><span class="chip">tcpdump</span><span class="chip">network-forensics</span></div>
+        <a class="case-link" href="https://github.com/gowtham526/Malware-PCAP-Analysis-1" target="_blank" rel="noopener">View repository &#8599;</a>
+      </article>
+
     </div>
   </div>
 </section>
@@ -329,48 +411,58 @@
 <section id="skills">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <div class="section-num">03 — Skills</div>
-        <h2>What I actually reach for.</h2>
-      </div>
+      <div class="section-label">Skills</div>
+      <h2>What I use, and where I used it</h2>
+      <p class="section-sub">Everything listed here appears in at least one of the case studies above.</p>
     </div>
     <div class="skills-grid">
       <div class="skill-col">
-        <h3>Investigation</h3>
+        <h3>Log analysis &amp; SIEM</h3>
         <ul>
-          <li>Packet-level traffic analysis</li>
-          <li>IOC identification &amp; extraction</li>
-          <li>tcpdump / Wireshark / tshark</li>
-          <li>Threat intel cross-validation</li>
+          <li>Splunk SPL: rex, eval, stats, correlation</li>
+          <li>Forwarder, props.conf and inputs.conf setup</li>
+          <li>Windows Security events 4624, 4625, 4720</li>
+          <li>Sysmon endpoint telemetry</li>
         </ul>
       </div>
       <div class="skill-col">
-        <h3>Detection Engineering</h3>
+        <h3>Network &amp; email analysis</h3>
         <ul>
-          <li>Suricata rule writing</li>
+          <li>Packet analysis: Wireshark, tcpdump, tshark</li>
+          <li>IOC extraction and cross-validation</li>
+          <li>Email headers, SPF, DKIM, DMARC</li>
+          <li>VirusTotal, AbuseIPDB, urlscan</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Detection engineering</h3>
+        <ul>
+          <li>Suricata and Sigma rule writing</li>
           <li>Sysmon configuration</li>
-          <li>False positive / true positive reasoning</li>
-          <li>MITRE ATT&amp;CK mapping (in progress)</li>
+          <li>MITRE ATT&amp;CK mapping</li>
+          <li>True and false positive reasoning</li>
         </ul>
       </div>
       <div class="skill-col">
         <h3>Foundations</h3>
         <ul>
           <li>Linux / Kali command line</li>
-          <li>Git &amp; GitHub workflows</li>
-          <li>Structured, evidence-based reporting</li>
-          <li>Currently building: SIEM exposure (Splunk)</li>
+          <li>PowerShell scripting</li>
+          <li>Git and GitHub workflows</li>
+          <li>Evidence-based incident reporting</li>
         </ul>
       </div>
     </div>
+    <p class="next"><strong>Next:</strong> cloud security monitoring and scripted IOC enrichment through threat-intelligence APIs.</p>
   </div>
 </section>
+</main>
 
-<footer class="contact" id="contact">
+<footer id="contact">
   <div class="wrap">
     <div class="contact-grid">
-      <div class="contact">
-        <div class="section-num" style="margin-bottom:10px;">04 — Contact</div>
+      <div>
+        <div class="section-label">Contact</div>
         <h2>Open to entry-level SOC roles.</h2>
       </div>
       <div class="contact-links">
@@ -379,11 +471,27 @@
       </div>
     </div>
     <div class="foot-note">
-      <span>Katreddy Gowtham Kumar Reddy — SOC Analyst Aspirant</span>
-      <span>Built with intent, not a template.</span>
+      <span>Katreddy Gowtham Kumar Reddy &middot; SOC Analyst Aspirant</span>
+      <span>Lab and public-dataset work. Updated October 2026.</span>
     </div>
   </div>
 </footer>
 
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.filter button');
+  var cards = document.querySelectorAll('.case');
+  if (!buttons.length) return;
+  buttons.forEach(function(b){
+    var f = b.getAttribute('data-filter');
+    var n = f === 'all' ? cards.length : document.querySelectorAll('.case[data-cat="' + f + '"]').length;
+    var s = document.createElement('span'); s.className = 'n'; s.textContent = n; b.appendChild(s);
+    b.addEventListener('click', function(){
+      buttons.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      cards.forEach(function(c){ c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+    });
+  });
+})();
+</script>
 </body>
 </html>
